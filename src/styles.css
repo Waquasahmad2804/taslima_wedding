@@ -11,24 +11,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -60,6 +42,10 @@
   --color-ivory: var(--ivory);
   --color-beige: var(--beige);
   --color-deep: var(--deep);
+  --color-royal: var(--royal);
+  --color-gold-deep: var(--gold-deep);
+  --color-maroon: var(--maroon);
+  --color-rose-gold: var(--rose-gold);
   --font-script: "Great Vibes", cursive;
   --font-serif: "Cormorant Garamond", serif;
   --font-arabic: "Amiri", serif;
@@ -80,37 +66,126 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 1rem;
-  --background: oklch(0.29 0.06 165);
-  --foreground: oklch(0.95 0.03 85);
-  --card: oklch(0.33 0.06 165);
-  --card-foreground: oklch(0.97 0.02 90);
-  --popover: oklch(0.27 0.05 165);
-  --popover-foreground: oklch(0.97 0.02 90);
-  --primary: oklch(0.78 0.09 80);
-  --primary-foreground: oklch(0.22 0.05 165);
-  --secondary: oklch(0.36 0.06 165);
-  --secondary-foreground: oklch(0.95 0.03 85);
-  --muted: oklch(0.34 0.05 165);
-  --muted-foreground: oklch(0.84 0.04 85);
-  --accent: oklch(0.89 0.07 85);
-  --accent-foreground: oklch(0.22 0.05 165);
+  --in-oklab: ;
+  --in-oklch: ;
+
+  /* Physics-inspired easing with smooth cubic fallback */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Royal Velvet Emerald & Burnished Champagne Gold Palette */
+  --background: oklch(0.21 0.052 165);
+  --foreground: oklch(0.96 0.02 88);
+  --card: oklch(0.25 0.056 164);
+  --card-foreground: oklch(0.98 0.015 90);
+  --popover: oklch(0.19 0.048 166);
+  --popover-foreground: oklch(0.98 0.015 90);
+  --primary: oklch(0.81 0.088 78);
+  --primary-foreground: oklch(0.16 0.04 166);
+  --secondary: oklch(0.29 0.062 163);
+  --secondary-foreground: oklch(0.96 0.02 88);
+  --muted: oklch(0.27 0.05 165);
+  --muted-foreground: oklch(0.84 0.035 84);
+  --accent: oklch(0.92 0.058 84);
+  --accent-foreground: oklch(0.16 0.04 166);
   --destructive: oklch(0.62 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.78 0.09 80 / 35%);
-  --input: oklch(0.78 0.09 80 / 40%);
-  --ring: oklch(0.78 0.09 80);
-  --ivory: oklch(0.993 0.012 95);
-  --beige: oklch(0.94 0.03 80);
-  --deep: oklch(0.22 0.045 165);
+  --border: oklch(0.81 0.088 78 / 38%);
+  --input: oklch(0.81 0.088 78 / 45%);
+  --ring: oklch(0.86 0.075 82);
+
+  --ivory: oklch(0.992 0.01 92);
+  --beige: oklch(0.91 0.032 82);
+  --deep: oklch(0.155 0.04 166);
+  --royal: oklch(0.24 0.058 164);
+  --gold-deep: oklch(0.66 0.105 74);
+  --maroon: oklch(0.34 0.115 16);
+  --rose-gold: oklch(0.81 0.065 45);
+
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --gradient-emerald: radial-gradient(ellipse at 50% 30%, oklch(0.4 0.08 165), oklch(0.29 0.06 165) 55%, oklch(0.2 0.04 165));
-  --gradient-gold: linear-gradient(135deg, oklch(0.89 0.07 85), oklch(0.75 0.1 75), oklch(0.89 0.07 85));
-  --shadow-glow: 0 0 40px oklch(0.78 0.09 80 / 35%);
+
+  --gradient-emerald:
+    radial-gradient(ellipse 85% 55% at 50% 0%, oklch(0.35 0.082 161 / 65%), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 85% 30%, oklch(0.28 0.068 175 / 45%), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 15% 65%, oklch(0.27 0.065 152 / 45%), transparent 65%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, oklch(0.29 0.072 162 / 45%), transparent 70%),
+    linear-gradient(180deg, oklch(0.18 0.045 166), oklch(0.22 0.055 164) 45%, oklch(0.15 0.038 167));
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    oklch(0.95 0.052 86) 0%,
+    oklch(0.82 0.092 78) 28%,
+    oklch(0.69 0.105 72) 52%,
+    oklch(0.93 0.06 84) 76%,
+    oklch(0.78 0.095 76) 100%
+  );
+
+  --gradient-gold-foil: linear-gradient(
+    120deg,
+    oklch(0.72 0.1 74) 0%,
+    oklch(0.91 0.068 84) 32%,
+    oklch(0.97 0.042 88) 48%,
+    oklch(0.81 0.095 78) 66%,
+    oklch(0.68 0.105 72) 100%
+  );
+
+  --shadow-glow: 0 0 28px oklch(0.81 0.088 78 / 28%), 0 12px 36px -8px oklch(0.08 0.03 166 / 75%);
+  --shadow-card:
+    0 20px 50px -15px oklch(0.06 0.025 166 / 75%), inset 0 1px 0 oklch(0.94 0.05 86 / 22%);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+    --gradient-gold: linear-gradient(
+      135deg in oklab,
+      oklch(0.95 0.052 86) 0%,
+      oklch(0.82 0.092 78) 28%,
+      oklch(0.69 0.105 72) 52%,
+      oklch(0.93 0.06 84) 76%,
+      oklch(0.78 0.095 76) 100%
+    );
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.009,
+      0.035 2.1%,
+      0.141,
+      0.281 6.7%,
+      0.723 12.9%,
+      0.938 16.7%,
+      1.017,
+      1.077,
+      1.121,
+      1.149 24.3%,
+      1.159,
+      1.163,
+      1.161,
+      1.154 29.9%,
+      1.129 32.8%,
+      1.051 39.6%,
+      1.017 43.1%,
+      0.991,
+      0.977 51%,
+      0.974 53.8%,
+      0.975 57.1%,
+      0.997 69.8%,
+      1.003 76.9%,
+      1.004 83.8%,
+      1
+    );
+  }
 }
 
 .dark {
@@ -156,19 +231,189 @@
 
   html {
     overflow-x: clip;
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: oklch(0.81 0.088 78 / 45%) oklch(0.155 0.04 166);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
     overflow-x: clip;
-    min-height: 100dvh;
+    min-height: 100svh;
     min-width: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: oklch(0.81 0.088 78 / 35%);
+    color: oklch(0.992 0.01 92);
   }
 }
 
-@utility bg-emerald-glow { background: var(--gradient-emerald); }
-@utility text-gold-gradient { background: var(--gradient-gold); background-clip: text; color: transparent; }
-@utility shadow-glow { box-shadow: var(--shadow-glow); }
-@layer base { body { font-family: var(--font-sans); } }
+/* Luxury surface & text utilities */
+@utility bg-emerald-glow {
+  background: var(--gradient-emerald);
+}
+
+@utility bg-gold-foil {
+  background: var(--gradient-gold-foil);
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility shadow-luxury {
+  box-shadow: var(--shadow-card);
+}
+
+/* Velvet-emerald panel — solid fill (no backdrop blur) so dates stay sharp while scrolling */
+.glass-royal {
+  background: linear-gradient(
+    165deg var(--in-oklab),
+    oklch(0.29 0.064 164 / 94%) 0%,
+    oklch(0.22 0.052 166 / 96%) 55%,
+    oklch(0.18 0.046 167 / 98%) 100%
+  );
+  box-shadow: var(--shadow-card);
+}
+
+/* Anchor jumps clear the fixed top navigation */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Subtle gold shimmer sweep for special headings and interactive cards */
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aurora-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06) translate3d(0, -10px, 0);
+  }
+}
+
+.animate-gold-shimmer {
+  background-size: 220% auto;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gold-shimmer 7s ease-in-out infinite;
+  }
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-sway 5.5s ease-in-out infinite;
+  }
+}
+
+.animate-mandala-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-spin 90s linear infinite;
+  }
+}
+
+.animate-aurora {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: aurora-breathe 10s ease-in-out infinite;
+  }
+}
+
+.btn-sheen {
+  overflow: hidden;
+}
+
+.btn-sheen:not(.absolute):not(.fixed) {
+  position: relative;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 32%), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-sheen:hover::after,
+  .btn-sheen:focus-visible::after {
+    animation: sheen-sweep 0.75s var(--ease-luxury) forwards;
+  }
+}
+
+/* Forced colors mode safety so gradient-clipped text remains readable */
+@media (forced-colors: active) {
+  .text-gold-gradient {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: CanvasText;
+  }
+
+  .glass-royal {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+}
