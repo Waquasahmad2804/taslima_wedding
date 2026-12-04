@@ -95,8 +95,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "You are cordially invited to the Nikah of Taslima Fatima & Mohammad Wasim Ansari.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://taslimawedding.vercel.app/" },
+      { property: "og:image", content: "https://taslimawedding.vercel.app/taslima_wedding.png" },
+      { property: "og:image:width", content: "1265" },
+      { property: "og:image:height", content: "1243" },
+      {
+        property: "og:image:alt",
+        content: "Wedding invitation for Taslima and Wasim — Saturday, 12 December 2026",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:image", content: "https://taslimawedding.vercel.app/taslima_wedding.png" },
     ],
     links: [
       {
@@ -110,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      { rel: "apple-touch-icon", href: "/taslima_wedding.png" },
     ],
   }),
   shellComponent: RootShell,
