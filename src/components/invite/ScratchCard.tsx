@@ -182,7 +182,8 @@ export function ScratchCard({
       <div
         className={cn(
           "flex min-h-[5.25rem] w-full items-center justify-center text-center sm:min-h-0",
-          celebrate && "motion-safe:scale-[1.03] motion-safe:transition-transform motion-safe:duration-300",
+          celebrate &&
+            "motion-safe:scale-[1.03] motion-safe:transition-transform motion-safe:duration-300",
         )}
       >
         {children}
